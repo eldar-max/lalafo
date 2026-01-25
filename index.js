@@ -1,50 +1,33 @@
-const box = document.getElementById("item")
-const button = document.getElementById("change")
+const products = [
+    { id: 1, name: "Хлеб", price: 50 },
+    { id: 2, name: "Молоко", price: 90 },
+    { id: 3, name: "Шоколад", price: 110 }
+];
 
-box.style.width = "300px"
-box.style.height = "200px"
-box.style.backgroundColor = "blue"
+let total = 0;
 
-function changeColor () {
-    let color = prompt ("Color write")
-    box.style.backgroundColor = color
+const productList = document.getElementById('product-list');
+const cartItems = document.getElementById('cart-items');
+const totalPrice = document.getElementById('total-price');
 
-}
+// Генерируем карточки товаров
+products.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.innerHTML = `
+        <h3>${p.name}</h3>
+        <p>${p.price} руб.</p>
+        <button onclick="buy(${p.price}, '${p.name}')">Купить</button>
+    `;
+    productList.appendChild(div);
+});
 
-button.onclick = changeColor;
-
-const sendBtn = document.getElementById("btn")
-const result = document.getElementById("result")
-
-function addElement() {
-    let newElement = document.createElement("div")
-    newElement.classList.add("block")
-
-    result.appendChild(newElement)
-    console.log(newElement);
-
-}
-
-sendBtn.onclick = addElement
-
-const input = document.getElementById("input")
-const checkBtn = document.getElementById("check")
-const content = document.querySelector(".content")
-
-function setTitle() {
-    //alert(input.value)
-    if(input.value == "0770") {
-        content.innerHTML = "Bilain"
-    } else if(input.value =="0700") {
-        content.innerHTML = "O operator"
-    } else if(input.value == "0550") {
-        content.innerHTML = "Mega com"
-    }
+// Функция покупки
+function buy(price, name) {
+    total += price;
+    totalPrice.innerText = total;
     
-
-    input.value = ""
-
-    
+    const li = document.createElement('li');
+    li.innerText = name;
+    cartItems.appendChild(li);
 }
-
-checkBtn.onclick = setTitle

@@ -1,36 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Мой Магазин</title>
+    <link rel="stylesheet" href="./steyle.css">
 </head>
 <body>
-    <div id="item"></div>
-
-    <button id="change">Click</button>
-
-    <button id="btn">Send</button>
-
-    <div id="result">
-        <div class="block"></div>
-        <div class="block"></div>
-    </div>
-    <input type="text" id="input">
-    <button id="check">Click me</button>
-    <div class="content"></div>
+    <h1>Продуктовый Магазин</h1>
     <div class="container">
-        <div class="active"></div>
+        <div id="product-list" class="products"></div>
+        <div class="cart">
+            <h2>Корзина</h2>
+            <ul id="cart-items"></ul>
+            <p>Итого: <span id="total-price">0</span> руб.</p>
+        </div>
     </div>
-    <button>red</button>
-    <button>blue</button>
-    <button>pink</button>
-    <button>yellow</button>
-    <button>gray</button>
-    <button>orage</button>
-    <button>black</button>
-    <button>green</button>
-    <script src="./index.js"></script>
+    <script src="index.js"></script>
 </body>
 </html>
